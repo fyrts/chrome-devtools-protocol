@@ -26,6 +26,7 @@ use ChromeDevtoolsProtocol\Model\Target\GetTargetInfoRequest;
 use ChromeDevtoolsProtocol\Model\Target\GetTargetInfoResponse;
 use ChromeDevtoolsProtocol\Model\Target\GetTargetsRequest;
 use ChromeDevtoolsProtocol\Model\Target\GetTargetsResponse;
+use ChromeDevtoolsProtocol\Model\Target\LoadTargetRequest;
 use ChromeDevtoolsProtocol\Model\Target\OpenDevToolsRequest;
 use ChromeDevtoolsProtocol\Model\Target\OpenDevToolsResponse;
 use ChromeDevtoolsProtocol\Model\Target\ReceivedMessageFromTargetEvent;
@@ -201,6 +202,17 @@ interface TargetDomainInterface
 	 * @return GetTargetsResponse
 	 */
 	public function getTargets(ContextInterface $ctx, ?GetTargetsRequest $request = null): GetTargetsResponse;
+
+
+	/**
+	 * Starts loading an unloaded tab target without focusing it and returns without waiting for the load to finish. Does nothing if the tab is already loaded, is loading, or crashed.
+	 *
+	 * @param ContextInterface $ctx
+	 * @param LoadTargetRequest $request
+	 *
+	 * @return void
+	 */
+	public function loadTarget(ContextInterface $ctx, LoadTargetRequest $request): void;
 
 
 	/**

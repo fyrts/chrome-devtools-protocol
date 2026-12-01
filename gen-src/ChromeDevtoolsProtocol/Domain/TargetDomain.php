@@ -27,6 +27,7 @@ use ChromeDevtoolsProtocol\Model\Target\GetTargetInfoRequest;
 use ChromeDevtoolsProtocol\Model\Target\GetTargetInfoResponse;
 use ChromeDevtoolsProtocol\Model\Target\GetTargetsRequest;
 use ChromeDevtoolsProtocol\Model\Target\GetTargetsResponse;
+use ChromeDevtoolsProtocol\Model\Target\LoadTargetRequest;
 use ChromeDevtoolsProtocol\Model\Target\OpenDevToolsRequest;
 use ChromeDevtoolsProtocol\Model\Target\OpenDevToolsResponse;
 use ChromeDevtoolsProtocol\Model\Target\ReceivedMessageFromTargetEvent;
@@ -150,6 +151,12 @@ class TargetDomain implements TargetDomainInterface
 		if (is_null($request)) $request = new \stdClass();
 		$response = $this->internalClient->executeCommand($ctx, 'Target.getTargets', $request);
 		return GetTargetsResponse::fromJson($response);
+	}
+
+
+	public function loadTarget(ContextInterface $ctx, LoadTargetRequest $request): void
+	{
+		$this->internalClient->executeCommand($ctx, 'Target.loadTarget', $request);
 	}
 
 

@@ -4,7 +4,9 @@ namespace ChromeDevtoolsProtocol\Domain;
 
 use ChromeDevtoolsProtocol\ContextInterface;
 use ChromeDevtoolsProtocol\Model\Tracing\BufferUsageEvent;
+use ChromeDevtoolsProtocol\Model\Tracing\CloneResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\DataCollectedEvent;
+use ChromeDevtoolsProtocol\Model\Tracing\FlushResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\GetCategoriesResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\GetTrackEventDescriptorResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\RecordClockSyncMarkerRequest;
@@ -24,6 +26,16 @@ use ChromeDevtoolsProtocol\SubscriptionInterface;
 interface TracingDomainInterface
 {
 	/**
+	 * Returns a snapshot of the trace data recorded so far by the active tracing session, without stopping it. Data sources are flushed before the snapshot is taken.
+	 *
+	 * @param ContextInterface $ctx
+	 *
+	 * @return CloneResponse
+	 */
+	public function clone(ContextInterface $ctx): CloneResponse;
+
+
+	/**
 	 * Stop trace events collection.
 	 *
 	 * @param ContextInterface $ctx
@@ -31,6 +43,16 @@ interface TracingDomainInterface
 	 * @return void
 	 */
 	public function end(ContextInterface $ctx): void;
+
+
+	/**
+	 * Flushes the data sources of the active tracing session into its trace buffer, e.g. to make data sources that only emit data when flushed (such as heap profilers) take a snapshot. The flushed data is part of the trace returned by `end` or `clone`.
+	 *
+	 * @param ContextInterface $ctx
+	 *
+	 * @return FlushResponse
+	 */
+	public function flush(ContextInterface $ctx): FlushResponse;
 
 
 	/**

@@ -5,7 +5,9 @@ namespace ChromeDevtoolsProtocol\Domain;
 use ChromeDevtoolsProtocol\ContextInterface;
 use ChromeDevtoolsProtocol\InternalClientInterface;
 use ChromeDevtoolsProtocol\Model\Tracing\BufferUsageEvent;
+use ChromeDevtoolsProtocol\Model\Tracing\CloneResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\DataCollectedEvent;
+use ChromeDevtoolsProtocol\Model\Tracing\FlushResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\GetCategoriesResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\GetTrackEventDescriptorResponse;
 use ChromeDevtoolsProtocol\Model\Tracing\RecordClockSyncMarkerRequest;
@@ -27,10 +29,26 @@ class TracingDomain implements TracingDomainInterface
 	}
 
 
+	public function clone(ContextInterface $ctx): CloneResponse
+	{
+		$request = new \stdClass();
+		$response = $this->internalClient->executeCommand($ctx, 'Tracing.clone', $request);
+		return CloneResponse::fromJson($response);
+	}
+
+
 	public function end(ContextInterface $ctx): void
 	{
 		$request = new \stdClass();
 		$this->internalClient->executeCommand($ctx, 'Tracing.end', $request);
+	}
+
+
+	public function flush(ContextInterface $ctx): FlushResponse
+	{
+		$request = new \stdClass();
+		$response = $this->internalClient->executeCommand($ctx, 'Tracing.flush', $request);
+		return FlushResponse::fromJson($response);
 	}
 
 

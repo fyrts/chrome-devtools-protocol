@@ -33242,6 +33242,17 @@
                     ]
                 },
                 {
+                    "name": "loadTarget",
+                    "description": "Starts loading an unloaded tab target without focusing it and returns without waiting for the load to finish. Does nothing if the tab is already loaded, is loading, or crashed.",
+                    "experimental": true,
+                    "parameters": [
+                        {
+                            "name": "targetId",
+                            "$ref": "TargetID"
+                        }
+                    ]
+                },
+                {
                     "name": "openDevTools",
                     "description": "Opens a DevTools window for the target.",
                     "experimental": true,
@@ -33654,8 +33665,32 @@
             ],
             "commands": [
                 {
+                    "name": "clone",
+                    "description": "Returns a snapshot of the trace data recorded so far by the active tracing session, without stopping it. Data sources are flushed before the snapshot is taken.",
+                    "experimental": true,
+                    "returns": [
+                        {
+                            "name": "stream",
+                            "description": "A handle of the stream that holds the snapshot as an uncompressed Perfetto protobuf trace, regardless of the session's `streamFormat` and `streamCompression`.",
+                            "$ref": "IO.StreamHandle"
+                        }
+                    ]
+                },
+                {
                     "name": "end",
                     "description": "Stop trace events collection."
+                },
+                {
+                    "name": "flush",
+                    "description": "Flushes the data sources of the active tracing session into its trace buffer, e.g. to make data sources that only emit data when flushed (such as heap profilers) take a snapshot. The flushed data is part of the trace returned by `end` or `clone`.",
+                    "experimental": true,
+                    "returns": [
+                        {
+                            "name": "success",
+                            "description": "Whether all data sources acknowledged the flush before it timed out.",
+                            "type": "boolean"
+                        }
+                    ]
                 },
                 {
                     "name": "getCategories",
