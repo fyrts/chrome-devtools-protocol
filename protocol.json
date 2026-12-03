@@ -13344,6 +13344,7 @@
                             "type": "string",
                             "enum": [
                                 "overlay",
+                                "classic",
                                 "default"
                             ]
                         },
