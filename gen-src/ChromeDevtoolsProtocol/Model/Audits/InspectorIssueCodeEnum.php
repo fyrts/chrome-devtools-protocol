@@ -43,4 +43,5 @@ final class InspectorIssueCodeEnum
 	public const LAZY_LOAD_IMAGE_ISSUE = 'LazyLoadImageIssue';
 	public const WEB_INSTALL_ISSUE = 'WebInstallIssue';
 	public const VIEWPORT_FIT_COVER_MISSING_SAFE_AREA_INSET_TOP_ISSUE = 'ViewportFitCoverMissingSafeAreaInsetTopIssue';
+	public const WEB_M_C_P_TOOL_REJECTION_ISSUE = 'WebMCPToolRejectionIssue';
 }

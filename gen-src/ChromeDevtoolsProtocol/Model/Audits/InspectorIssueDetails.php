@@ -107,6 +107,9 @@ final class InspectorIssueDetails implements \JsonSerializable
 	/** @var ViewportFitCoverMissingSafeAreaInsetTopIssueDetails|null */
 	public $viewportFitCoverMissingSafeAreaInsetTopIssueDetails;
 
+	/** @var WebMCPToolRejectionIssueDetails|null */
+	public $webMCPToolRejectionIssueDetails;
+
 
 	/**
 	 * @param object $data
@@ -211,6 +214,9 @@ final class InspectorIssueDetails implements \JsonSerializable
 		if (isset($data->viewportFitCoverMissingSafeAreaInsetTopIssueDetails)) {
 			$instance->viewportFitCoverMissingSafeAreaInsetTopIssueDetails = ViewportFitCoverMissingSafeAreaInsetTopIssueDetails::fromJson($data->viewportFitCoverMissingSafeAreaInsetTopIssueDetails);
 		}
+		if (isset($data->webMCPToolRejectionIssueDetails)) {
+			$instance->webMCPToolRejectionIssueDetails = WebMCPToolRejectionIssueDetails::fromJson($data->webMCPToolRejectionIssueDetails);
+		}
 		return $instance;
 	}
 
@@ -314,6 +320,9 @@ final class InspectorIssueDetails implements \JsonSerializable
 		}
 		if ($this->viewportFitCoverMissingSafeAreaInsetTopIssueDetails !== null) {
 			$data->viewportFitCoverMissingSafeAreaInsetTopIssueDetails = $this->viewportFitCoverMissingSafeAreaInsetTopIssueDetails->jsonSerialize();
+		}
+		if ($this->webMCPToolRejectionIssueDetails !== null) {
+			$data->webMCPToolRejectionIssueDetails = $this->webMCPToolRejectionIssueDetails->jsonSerialize();
 		}
 		return $data;
 	}
