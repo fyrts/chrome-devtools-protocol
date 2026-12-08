@@ -49,6 +49,7 @@ final class PermissionsPolicyFeatureEnum
 	public const COMPUTE_PRESSURE = 'compute-pressure';
 	public const CONTROLLED_FRAME = 'controlled-frame';
 	public const CROSS_ORIGIN_ISOLATED = 'cross-origin-isolated';
+	public const CROSS_ORIGIN_STORAGE = 'cross-origin-storage';
 	public const DEFERRED_FETCH = 'deferred-fetch';
 	public const DEFERRED_FETCH_MINIMAL = 'deferred-fetch-minimal';
 	public const DEVICE_ATTRIBUTES = 'device-attributes';

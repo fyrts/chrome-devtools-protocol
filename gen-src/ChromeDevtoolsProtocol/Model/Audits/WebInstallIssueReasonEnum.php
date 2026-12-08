@@ -16,4 +16,8 @@ final class WebInstallIssueReasonEnum
 	public const MANIFEST_MISSING_NAME_OR_SHORT_NAME = 'ManifestMissingNameOrShortName';
 	public const MANIFEST_MISSING_ID = 'ManifestMissingId';
 	public const NO_MANIFEST = 'NoManifest';
+	public const MANIFEST_NETWORK_ERROR = 'ManifestNetworkError';
+	public const MANIFEST_PARSING_ERROR = 'ManifestParsingError';
+	public const MANIFEST_INVALID_CONTENT_TYPE = 'ManifestInvalidContentType';
+	public const MANIFEST_REDIRECT_NOT_ALLOWED = 'ManifestRedirectNotAllowed';
 }
