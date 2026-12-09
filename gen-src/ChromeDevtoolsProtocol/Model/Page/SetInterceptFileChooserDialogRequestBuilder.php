@@ -13,6 +13,7 @@ final class SetInterceptFileChooserDialogRequestBuilder
 {
 	private $enabled;
 	private $cancel;
+	private $mode;
 
 
 	/**
@@ -26,6 +27,7 @@ final class SetInterceptFileChooserDialogRequestBuilder
 		}
 		$instance->enabled = $this->enabled;
 		$instance->cancel = $this->cancel;
+		$instance->mode = $this->mode;
 		return $instance;
 	}
 
@@ -50,6 +52,18 @@ final class SetInterceptFileChooserDialogRequestBuilder
 	public function setCancel($cancel): self
 	{
 		$this->cancel = $cancel;
+		return $this;
+	}
+
+
+	/**
+	 * @param string|null $mode
+	 *
+	 * @return self
+	 */
+	public function setMode($mode): self
+	{
+		$this->mode = $mode;
 		return $this;
 	}
 }

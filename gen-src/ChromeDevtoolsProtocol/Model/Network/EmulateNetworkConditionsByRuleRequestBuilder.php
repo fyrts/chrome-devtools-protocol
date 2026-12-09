@@ -14,6 +14,7 @@ final class EmulateNetworkConditionsByRuleRequestBuilder
 	private $offline;
 	private $emulateOfflineServiceWorker;
 	private $matchedNetworkConditions;
+	private $blockP2P;
 
 
 	/**
@@ -28,6 +29,7 @@ final class EmulateNetworkConditionsByRuleRequestBuilder
 			throw new BuilderException('Property [matchedNetworkConditions] is required.');
 		}
 		$instance->matchedNetworkConditions = $this->matchedNetworkConditions;
+		$instance->blockP2P = $this->blockP2P;
 		return $instance;
 	}
 
@@ -64,6 +66,18 @@ final class EmulateNetworkConditionsByRuleRequestBuilder
 	public function setMatchedNetworkConditions($matchedNetworkConditions): self
 	{
 		$this->matchedNetworkConditions = $matchedNetworkConditions;
+		return $this;
+	}
+
+
+	/**
+	 * @param bool|null $blockP2P
+	 *
+	 * @return self
+	 */
+	public function setBlockP2P($blockP2P): self
+	{
+		$this->blockP2P = $blockP2P;
 		return $this;
 	}
 }

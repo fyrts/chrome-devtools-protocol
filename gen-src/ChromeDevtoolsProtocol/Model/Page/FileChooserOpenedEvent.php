@@ -32,6 +32,20 @@ final class FileChooserOpenedEvent implements \JsonSerializable
 	 */
 	public $backendNodeId;
 
+	/**
+	 * File chooser dialog type. Only present when intercepted in the browser via `Page.setInterceptFileChooserDialog` with `mode`.
+	 *
+	 * @var string|null
+	 */
+	public $type;
+
+	/**
+	 * Identifier for this file chooser request, to be passed back to `Page.handleFileChooser`. Only present when intercepted in the browser via `Page.setInterceptFileChooserDialog` with `mode: "handle"` (and no session on the target uses `mode: "cancel"`).
+	 *
+	 * @var string|null
+	 */
+	public $requestId;
+
 
 	/**
 	 * @param object $data
@@ -49,6 +63,12 @@ final class FileChooserOpenedEvent implements \JsonSerializable
 		if (isset($data->backendNodeId)) {
 			$instance->backendNodeId = (int)$data->backendNodeId;
 		}
+		if (isset($data->type)) {
+			$instance->type = (string)$data->type;
+		}
+		if (isset($data->requestId)) {
+			$instance->requestId = (string)$data->requestId;
+		}
 		return $instance;
 	}
 
@@ -65,6 +85,12 @@ final class FileChooserOpenedEvent implements \JsonSerializable
 		}
 		if ($this->backendNodeId !== null) {
 			$data->backendNodeId = $this->backendNodeId;
+		}
+		if ($this->type !== null) {
+			$data->type = $this->type;
+		}
+		if ($this->requestId !== null) {
+			$data->requestId = $this->requestId;
 		}
 		return $data;
 	}

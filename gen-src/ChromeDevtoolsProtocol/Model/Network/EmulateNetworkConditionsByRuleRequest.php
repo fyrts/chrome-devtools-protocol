@@ -32,6 +32,13 @@ final class EmulateNetworkConditionsByRuleRequest implements \JsonSerializable
 	 */
 	public $matchedNetworkConditions;
 
+	/**
+	 * True to block P2P/WebRTC traffic (e.g. ICE/STUN/TURN).
+	 *
+	 * @var bool|null
+	 */
+	public $blockP2P;
+
 
 	/**
 	 * @param object $data
@@ -52,6 +59,9 @@ final class EmulateNetworkConditionsByRuleRequest implements \JsonSerializable
 				$instance->matchedNetworkConditions[] = NetworkConditions::fromJson($item);
 			}
 		}
+		if (isset($data->blockP2P)) {
+			$instance->blockP2P = (bool)$data->blockP2P;
+		}
 		return $instance;
 	}
 
@@ -71,6 +81,9 @@ final class EmulateNetworkConditionsByRuleRequest implements \JsonSerializable
 			foreach ($this->matchedNetworkConditions as $item) {
 				$data->matchedNetworkConditions[] = $item->jsonSerialize();
 			}
+		}
+		if ($this->blockP2P !== null) {
+			$data->blockP2P = $this->blockP2P;
 		}
 		return $data;
 	}

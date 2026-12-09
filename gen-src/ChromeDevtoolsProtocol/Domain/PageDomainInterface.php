@@ -58,6 +58,7 @@ use ChromeDevtoolsProtocol\Model\Page\GetSiblingSubAppsResponse;
 use ChromeDevtoolsProtocol\Model\Page\GetSpellCheckCustomDictionaryRequest;
 use ChromeDevtoolsProtocol\Model\Page\GetSpellCheckCustomDictionaryResponse;
 use ChromeDevtoolsProtocol\Model\Page\GetSubAppsResponse;
+use ChromeDevtoolsProtocol\Model\Page\HandleFileChooserRequest;
 use ChromeDevtoolsProtocol\Model\Page\HandleJavaScriptDialogRequest;
 use ChromeDevtoolsProtocol\Model\Page\InterstitialHiddenEvent;
 use ChromeDevtoolsProtocol\Model\Page\InterstitialShownEvent;
@@ -487,6 +488,17 @@ interface PageDomainInterface
 	 * @return GetSubAppsResponse
 	 */
 	public function getSubApps(ContextInterface $ctx): GetSubAppsResponse;
+
+
+	/**
+	 * Accepts or cancels a file chooser dialog that was intercepted via `Page.setInterceptFileChooserDialog` with `mode: "handle"`. When `action` is `accept` for a directory picker, the follow-up directory confirmation prompt is also accepted. Restricted-directory dialogs and permission requests made later by the page are not affected.
+	 *
+	 * @param ContextInterface $ctx
+	 * @param HandleFileChooserRequest $request
+	 *
+	 * @return void
+	 */
+	public function handleFileChooser(ContextInterface $ctx, HandleFileChooserRequest $request): void;
 
 
 	/**
