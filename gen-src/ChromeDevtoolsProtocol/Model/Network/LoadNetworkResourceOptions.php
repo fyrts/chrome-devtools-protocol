@@ -17,6 +17,13 @@ final class LoadNetworkResourceOptions implements \JsonSerializable
 	/** @var bool */
 	public $includeCredentials;
 
+	/**
+	 * Loader id of the document to get the resource for. If specified, the command fails unless that document is still the current document of the frame. If omitted, the resource is fetched on behalf of whichever document is current in the frame. Ignored for worker targets.
+	 *
+	 * @var string
+	 */
+	public $loaderId;
+
 
 	/**
 	 * @param object $data
@@ -31,6 +38,9 @@ final class LoadNetworkResourceOptions implements \JsonSerializable
 		if (isset($data->includeCredentials)) {
 			$instance->includeCredentials = (bool)$data->includeCredentials;
 		}
+		if (isset($data->loaderId)) {
+			$instance->loaderId = (string)$data->loaderId;
+		}
 		return $instance;
 	}
 
@@ -44,6 +54,9 @@ final class LoadNetworkResourceOptions implements \JsonSerializable
 		}
 		if ($this->includeCredentials !== null) {
 			$data->includeCredentials = $this->includeCredentials;
+		}
+		if ($this->loaderId !== null) {
+			$data->loaderId = $this->loaderId;
 		}
 		return $data;
 	}
