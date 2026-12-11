@@ -110,6 +110,9 @@ final class InspectorIssueDetails implements \JsonSerializable
 	/** @var WebMCPToolRejectionIssueDetails|null */
 	public $webMCPToolRejectionIssueDetails;
 
+	/** @var BuiltInAIIssueDetails|null */
+	public $builtInAIIssueDetails;
+
 
 	/**
 	 * @param object $data
@@ -217,6 +220,9 @@ final class InspectorIssueDetails implements \JsonSerializable
 		if (isset($data->webMCPToolRejectionIssueDetails)) {
 			$instance->webMCPToolRejectionIssueDetails = WebMCPToolRejectionIssueDetails::fromJson($data->webMCPToolRejectionIssueDetails);
 		}
+		if (isset($data->builtInAIIssueDetails)) {
+			$instance->builtInAIIssueDetails = BuiltInAIIssueDetails::fromJson($data->builtInAIIssueDetails);
+		}
 		return $instance;
 	}
 
@@ -323,6 +329,9 @@ final class InspectorIssueDetails implements \JsonSerializable
 		}
 		if ($this->webMCPToolRejectionIssueDetails !== null) {
 			$data->webMCPToolRejectionIssueDetails = $this->webMCPToolRejectionIssueDetails->jsonSerialize();
+		}
+		if ($this->builtInAIIssueDetails !== null) {
+			$data->builtInAIIssueDetails = $this->builtInAIIssueDetails->jsonSerialize();
 		}
 		return $data;
 	}

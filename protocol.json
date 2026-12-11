@@ -2545,6 +2545,74 @@
                     ]
                 },
                 {
+                    "id": "BuiltInAIApi",
+                    "description": "Identifies which Built-in AI API reported a BuiltInAIIssue.",
+                    "type": "string",
+                    "enum": [
+                        "Translator",
+                        "LanguageDetector",
+                        "LanguageModel",
+                        "Summarizer",
+                        "Writer",
+                        "Rewriter",
+                        "Proofreader"
+                    ]
+                },
+                {
+                    "id": "BuiltInAIIssueReason",
+                    "description": "Represents the reason a Built-in AI API operation failed.",
+                    "type": "string",
+                    "enum": [
+                        "UnsupportedLanguage",
+                        "UnsupportedDevice",
+                        "DisallowedByPolicy",
+                        "InvalidStoragePartition",
+                        "Offline",
+                        "DataSaverEnabled",
+                        "MeteredConnectionBlocked",
+                        "DownloadFailed",
+                        "InsufficientDiskSpace",
+                        "LanguagePackLimitExceeded",
+                        "ServiceLimitExceeded",
+                        "InitializationFailed"
+                    ]
+                },
+                {
+                    "id": "BuiltInAIIssueDetails",
+                    "description": "This issue reports a failure from a Built-in AI API.",
+                    "type": "object",
+                    "properties": [
+                        {
+                            "name": "api",
+                            "description": "The Built-in AI API that reported this issue.",
+                            "$ref": "BuiltInAIApi"
+                        },
+                        {
+                            "name": "reason",
+                            "description": "Specific failure category for the Built-in AI operation.",
+                            "$ref": "BuiltInAIIssueReason"
+                        },
+                        {
+                            "name": "sourceLanguage",
+                            "description": "The requested BCP 47 source language tag. Omitted for APIs without language pairs or when empty.",
+                            "optional": true,
+                            "type": "string"
+                        },
+                        {
+                            "name": "targetLanguage",
+                            "description": "The requested BCP 47 target language tag. Omitted for APIs without language pairs or when empty.",
+                            "optional": true,
+                            "type": "string"
+                        },
+                        {
+                            "name": "sourceCodeLocation",
+                            "description": "The JavaScript source location where the Built-in AI call originated. Omitted when the call stack location is unavailable or incomplete (no valid 1-based line and column).",
+                            "optional": true,
+                            "$ref": "SourceCodeLocation"
+                        }
+                    ]
+                },
+                {
                     "id": "InspectorIssueCode",
                     "description": "A unique identifier for the type of issue. Each type may use one of the optional fields in InspectorIssueDetails to convey more specific information about the kind of issue.",
                     "type": "string",
@@ -2581,7 +2649,8 @@
                         "LazyLoadImageIssue",
                         "WebInstallIssue",
                         "ViewportFitCoverMissingSafeAreaInsetTopIssue",
-                        "WebMCPToolRejectionIssue"
+                        "WebMCPToolRejectionIssue",
+                        "BuiltInAIIssue"
                     ]
                 },
                 {
@@ -2754,6 +2823,11 @@
                             "name": "webMCPToolRejectionIssueDetails",
                             "optional": true,
                             "$ref": "WebMCPToolRejectionIssueDetails"
+                        },
+                        {
+                            "name": "builtInAIIssueDetails",
+                            "optional": true,
+                            "$ref": "BuiltInAIIssueDetails"
                         }
                     ]
                 },
